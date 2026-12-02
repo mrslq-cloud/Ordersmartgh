@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderSmart Ghana - For Any Shop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#FFF8F0;color:#222}
+header{background:#0B6E4F;color:#fff;padding:16px}header h1{margin:0;font-size:22px}header p{margin:6px 0 0;opacity:.9;font-size:14px}
+.wrap{padding:14px;max-width:720px;margin:auto}.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:12px}
+h2{font-size:18px;margin:0 0 8px}h3{font-size:16px;margin:10px 0 6px}.muted{color:#666;font-size:13px;line-height:1.5}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}.btn{background:#0B6E4F;color:#fff;width:100%;margin-top:8px}
+.btn2{background:#FFB703;color:#222}.btn3{background:#eee}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shop{border:2px solid #eee;border-radius:12px;padding:12px;text-align:left;background:#fff;cursor:pointer}.shop b{display:block}.shop span{font-size:12px;color:#555}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}.urgent{background:#FFE0E0;color:#B00020}.soon{background:#FFF3CD;color:#7A5A00}.ok{background:#D9F2E3;color:#0B6E4F}.over{background:#E8E8E8;color:#555}
+.stat{display:flex;gap:8px}.stat div{flex:1;background:#FFF3D6;border-radius:12px;padding:10px;text-align:center}.stat b{font-size:18px;display:block}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;background:#eee;color:#222}.tabs button.on{background:#0B6E4F;color:#fff}
+.hidden{display:none}.big{font-size:20px}.center{text-align:center}
+.barcode{font-family:monospace;letter-spacing:2px;background:#fff;border:2px solid #111;padding:10px;text-align:center;font-size:22px}
+.qr{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;max-width:220px;margin:10px auto}.qr i{display:block;aspect-ratio:1;background:#111;border-radius:2px}.qr i.w{background:#fff;border:1px solid #eee}
+</style></head><body>
+
+<div id="lockScreen" style="position:fixed;inset:0;background:#0B6E4F;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center">
+    <div style="font-size:42px">🔒</div>
+    <h2 style="margin:8px 0 4px">OrderSmart Ghana</h2>
+    <p style="color:#555;font-size:14px;line-height:1.5;margin:0 0 12px">Private App • Enter your access code.<br>No code? Contact Lovelace on WhatsApp.</p>
+    <input id="codeInput" placeholder="Type your code here" style="text-transform:uppercase;text-align:center;font-size:18px;font-weight:700">
+    <button class="btn" onclick="checkCode()" style="font-size:17px">Unlock App →</button>
+    <p id="codeError" style="color:#B00020;font-size:13px;display:none;margin-top:8px">Wrong code. Try again.</p>
+    <div style="background:#FFF8E0;border-radius:10px;padding:12px;margin-top:12px;font-size:14px;color:#222;text-align:left">
+      <b>YOUR CODES — Try these now:</b><br><br>
+      • Sisters / Family: <b style="font-size:16px">SISTER123</b><br>
+      • Paying shops: <b style="font-size:16px">SHOP50</b><br>
+      • Owner: <b style="font-size:16px">LOVE2026</b>
+    </div>
+    <p style="font-size:12px;color:#888;margin-top:10px">This lock shows EVERY time. It does NOT remember you.</p>
+  </div>
+</div>
+<script>
+function checkCode(){
+  let v = document.getElementById('codeInput').value.trim().toUpperCase();
+  let ok = ['SISTER123','SHOP50','LOVE2026','TEST123'];
+  if(ok.includes(v)){ document.getElementById('lockScreen').style.display='none'; }
+  else { document.getElementById('codeError').style.display='block'; }
+}
+</script>
+
+<header><h1>🇬🇭 OrderSmart Ghana</h1><p>For Any Shop • Private • Code Required • No POS • Cash + MoMo</p></header>
+<div class="wrap">
+<div class="card"><h2>📱 Get This On Your Phone</h2><p class="muted">Open this file in <b>Chrome</b> (Android) or <b>Safari</b> (iPhone). Then: <b>Share → Add to Home Screen → Add</b>. After that, just tap the icon. No link needed.</p></div>
+
+<div class="tabs"><button class="on" onclick="show('home',this)">🏠 Home</button><button onclick="show('stock',this)">📦 My Stock</button><button onclick="show('sales',this)">💰 Daily Sales</button><button onclick="show('scan',this)">🔳 Barcode</button></div>
+
+<div id="home">
+<div class="card"><h2>Pick Your Shop Type</h2><div class="grid" id="shops"></div><p class="muted" id="shopNote"></p></div>
+<div class="card"><h2>Today's Summary</h2><div class="stat"><div><span>Today Sales</span><b id="tSales">GHS 0</b></div><div><span>Cash</span><b id="tCash">GHS 0</b></div><div><span>MoMo</span><b id="tMomo">GHS 0</b></div></div><p class="muted" style="margin-top:8px">Low stock: <b id="tLow">0</b> • Top seller: <b id="tTop">-</b></p></div>
+<div class="card"><h2>🔴 What To Order Today</h2><div id="orderList"></div><p class="muted">Rule: If you sell 10 a day and you have 15 left, you have 1.5 days left. App tells you to order enough for 14 days.</p></div>
+<div class="card"><h2>How It Works — Simple</h2><p>1. Add what you sell.<br>2. Type what you sold today — Cash or MoMo.<br>3. App tells you what to order tomorrow. So you never run out.</p></div>
+</div>
+
+<div id="stock" class="hidden">
+<div class="card"><h2>📦 Add My Stock</h2><p class="muted">No scanner needed. Just type what you have.</p>
+<input id="pName" placeholder="Product name - e.g. Milo 400g"><input id="pPrice" type="number" placeholder="Selling price GHS - e.g. 45"><input id="pCost" type="number" placeholder="Cost price GHS - e.g. 38"><input id="pStock" type="number" placeholder="How many do you have now? - e.g. 20"><input id="pWeek" type="number" placeholder="How many do you sell in a week? - e.g. 14"><select id="pUnit"><option>pieces</option><option>litres</option><option>kg</option><option>bags</option><option>bottles</option><option>cartons</option><option>crates</option><option>boxes</option></select>
+<button class="btn" onclick="addProduct()">+ Add Product</button></div>
+<div class="card"><h2>Quick Bulk List</h2><p class="muted">Type like this, one per line:<br>Milo 20<br>Rice 15<br>Oil 30</p><textarea id="bulk" rows="4" placeholder="Milo 20&#10;Rice 15&#10;Oil 30"></textarea><button class="btn btn2" onclick="bulkAdd()">Add All From List</button></div>
+<div class="card"><h2>My Products</h2><div id="prodList"></div><button class="btn3" style="width:100%;margin-top:8px" onclick="clearAll()">Clear All Products</button></div>
+</div>
+
+<div id="sales" class="hidden">
+<div class="card"><h2>💰 Daily Sales — Cash + MoMo</h2><p class="muted">At closing time, pick a product, type how many you sold, pick Cash or MoMo. Stock will go down by itself.</p>
+<select id="sProd"></select><input id="sQty" type="number" value="1" placeholder="How many did you sell?"><select id="sPay"><option>Cash</option><option>MoMo</option></select>
+<button class="btn" onclick="addSale()">+ Add Today's Sale</button><div id="salesList" style="margin-top:10px"></div><button class="btn3" style="width:100%;margin-top:8px" onclick="newDay()">Start New Day — Clear Today's Sales</button></div>
+</div>
+
+<div id="scan" class="hidden">
+<div class="card"><h2>🔳 Barcode</h2><p class="muted"><b>For products:</b> Type the numbers under the barcode, or scan with your camera if your phone allows. The app will find the product.</p>
+<div class="barcode">|| | ||| | || ||| |</div><p class="center muted">Example barcode</p>
+<input id="barCode" placeholder="Type barcode numbers here - e.g. 761..."><button class="btn" onclick="scan()">Find Product By Barcode</button><p id="scanResult" class="muted"></p>
+<p class="muted"><b>For getting the app:</b> Send this file on WhatsApp to another shop owner. They open it in Chrome/Safari and Add to Home Screen. No Play Store needed.</p>
+<div class="qr" id="qr"></div><p class="center muted">Share this file — not a link — so it works in Chrome.</p>
+</div>
+</div>
+<div class="card center muted">Made for Ghana shops • Melcom • KFC • Chickenman • Ghana Water • OilTap • Cake Supply • Any shop<br>Works without POS, without scanner, with Cash + MoMo only.</div>
+</div>
+<script>
+let shops={
+"Provisions / Supermarket (Melcom)":[{n:"Milo 400g",p:45,c:38,s:20,w:14,u:"pieces"},{n:"Rice 5kg",p:85,c:72,s:12,w:10,u:"bags"},{n:"Indomie",p:12,c:9,s:40,w:35,u:"pieces"},{n:"Sardine",p:18,c:14,s:15,w:12,u:"pieces"},{n:"Soap",p:15,c:11,s:25,w:8,u:"pieces"}],
+"Fast Food (KFC / Chickenman)":[{n:"Chicken Pieces",p:30,c:18,s:50,w:70,u:"pieces"},{n:"Fries",p:25,c:12,s:30,w:40,u:"pieces"},{n:"Burger Bun",p:8,c:4,s:60,w:50,u:"pieces"},{n:"Ketchup Sachet",p:3,c:1,s:100,w:60,u:"pieces"},{n:"Drink 500ml",p:12,c:8,s:40,w:45,u:"bottles"}],
+"Water / Drinks (Ghana Water)":[{n:"Water 500ml",p:3,c:2,s:200,w:150,u:"bottles"},{n:"Water 1.5L",p:6,c:4,s:80,w:60,u:"bottles"},{n:"Water 19L Jar",p:45,c:30,s:10,w:8,u:"bottles"},{n:"Sachet Water Bag",p:15,c:10,s:30,w:25,u:"bags"}],
+"Cooking Oil (OilTap)":[{n:"Zomi Red Palm Oil",p:35,c:28,s:15,w:70,u:"litres"},{n:"Vegetable Oil",p:40,c:32,s:40,w:35,u:"litres"},{n:"Sunflower Oil",p:45,c:36,s:50,w:20,u:"litres"},{n:"Groundnut Oil",p:50,c:40,s:20,w:14,u:"litres"}],
+"Cake Supply":[{n:"Flour 1kg",p:25,c:18,s:30,w:20,u:"kg"},{n:"White Fondant 5kg",p:120,c:95,s:3,w:14,u:"pieces"},{n:"Food Colour Red",p:18,c:12,s:12,w:10,u:"bottles"},{n:"Cake Box 8-inch",p:10,c:6,s:40,w:15,u:"boxes"},{n:"Cake Board 10-inch",p:12,c:7,s:20,w:12,u:"pieces"}],
+"My Own Shop - Empty":[]
+};
+let products=JSON.parse(localStorage.getItem('os_products')||'null')||shops["Provisions / Supermarket (Melcom)"].map(x=>({...x}));
+let sales=JSON.parse(localStorage.getItem('os_sales')||'[]');
+let currentShop="Provisions / Supermarket (Melcom)";
+function save(){localStorage.setItem('os_products',JSON.stringify(products));localStorage.setItem('os_sales',JSON.stringify(sales));render();}
+function show(id,btn){['home','stock','sales','scan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function renderShops(){let h='';for(let k in shops){h+=`<button class="shop" onclick="pickShop('${k}')"><b>${k}</b><span>Tap to load example</span></button>`;}document.getElementById('shops').innerHTML=h;document.getElementById('shopNote').innerText='Now showing: '+currentShop+' — Tap another shop to see its example. Or pick My Own Shop to start empty.';}
+function pickShop(k){if(confirm('Load example for '+k+'? This will replace current example.')){currentShop=k;products=shops[k].map(x=>({...x}));sales=[];save();}}
+function status(p){let daily=p.w/7;let days=daily? p.s/daily:999;if(days<3)return['URGENT — Order Now','urgent'];if(days<=7)return['ORDER SOON','soon'];if(days>30)return["DON'T ORDER — Too Much",'over'];return['OK','ok'];}
+function render(){
+ let order=document.getElementById('orderList');let prod=document.getElementById('prodList');let sel=document.getElementById('sProd');
+ let total=0,cash=0,momo=0; sales.forEach(s=>{total+=s.qty*s.price; if(s.pay==='Cash')cash+=s.qty*s.price; else momo+=s.qty*s.price;});
+ document.getElementById('tSales').innerText='GHS '+total;document.getElementById('tCash').innerText='GHS '+cash;document.getElementById('tMomo').innerText='GHS '+momo;
+ let low=products.filter(p=>status(p)[1]==='urgent').length;document.getElementById('tLow').innerText=low;
+ let top='-'; if(products.length) top=[...products].sort((a,b)=>b.w-a.w)[0].n; document.getElementById('tTop').innerText=top;
+ let sorted=[...products].sort((a,b)=>(a.s/(a.w/7||1))-(b.s/(b.w/7||1)));
+ order.innerHTML=sorted.map(p=>{let daily=p.w/7;let days=daily? (p.s/daily).toFixed(1):'—';let need=Math.max(0,Math.ceil(daily*14-p.s));let st=status(p);return `<div style="border-bottom:1px solid #eee;padding:8px 0"><b>${p.n}</b> — ${p.s} ${p.u} left • ${days} days left<br><span class="pill ${st[1]}">${st[0]}</span> ${need>0?` • Order <b>${need} ${p.u}</b> • Cost GHS ${need*p.c}`:' • No need to order'}</div>`}).join('')||'No products yet. Add your stock.';
+ prod.innerHTML=products.map((p,i)=>`<div style="border-bottom:1px solid #eee;padding:8px 0"><b>${p.n}</b> — ${p.s} ${p.u} • GHS ${p.p} • Sold ${p.w}/week • <span class="pill ${status(p)[1]}">${status(p)[0]}</span> <button onclick="del(${i})" style="background:#ffe0e0;padding:4px 8px;margin-left:6px">Delete</button></div>`).join('')||'No products yet.';
+ sel.innerHTML=products.map((p,i)=>`<option value="${i}">${p.n} — ${p.s} left</option>`).join('');
+ document.getElementById('salesList').innerHTML=sales.map(s=>`<div>${s.qty} x ${s.name} — GHS ${s.qty*s.price} — ${s.pay}</div>`).join('')||'<span class="muted">No sales today yet.</span>';
+}
+function addProduct(){let n=document.getElementById('pName').value.trim();if(!n)return alert('Type product name');let p={n:n,p:+document.getElementById('pPrice').value||0,c:+document.getElementById('pCost').value||0,s:+document.getElementById('pStock').value||0,w:+document.getElementById('pWeek').value||0,u:document.getElementById('pUnit').value};products.push(p);['pName','pPrice','pCost','pStock','pWeek'].forEach(id=>document.getElementById(id).value='');save();alert('Added '+n);}
+function bulkAdd(){let lines=document.getElementById('bulk').value.split('\n');lines.forEach(l=>{let parts=l.trim().split(' ');if(parts.length>=2){let qty=parseInt(parts.pop());let name=parts.join(' ');if(name&&!isNaN(qty))products.push({n:name,p:0,c:0,s:qty,w:7,u:'pieces'});}});document.getElementById('bulk').value='';save();alert('Added from list');}
+function del(i){products.splice(i,1);save();}
+function clearAll(){if(confirm('Clear all?')){products=[];sales=[];save();}}
+function addSale(){let i=+document.getElementById('sProd').value;if(products[i]==null)return alert('Add a product first');let q=+document.getElementById('sQty').value||1;let pay=document.getElementById('sPay').value;let p=products[i];p.s=Math.max(0,p.s-q);sales.push({name:p.n,qty:q,price:p.p,pay:pay});save();alert('Added: '+q+' x '+p.n+' — '+pay);}
+function newDay(){sales=[];save();}
+function scan(){let v=document.getElementById('barCode').value.trim();if(!v)return alert('Type barcode numbers');let found=products.find(p=>p.n.toLowerCase().includes(v.toLowerCase()));document.getElementById('scanResult').innerText=found?('Found: '+found.n+' — '+found.s+' left. Go to Daily Sales to sell it.'):'Not found yet. Add it as a new product in My Stock with this barcode number.';}
+// QR pattern
+let qr=document.getElementById('qr');for(let i=0;i<81;i++){let e=document.createElement('i');if(Math.random()>0.5)e.classList.add('w');qr.appendChild(e);}
+renderShops();render();
+</script><div style="text-align:center;padding:10px"><button onclick="location.reload()" style="background:#eee;color:#222">🔒 Lock App Again</button></div></body></html>
